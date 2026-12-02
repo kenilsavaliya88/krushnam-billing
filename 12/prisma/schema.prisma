@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Setting {
+  id            Int    @id @default(1)
+  companyName   String @default("Krushnam Polymer")
+  address       String @default("Plot no. 46, Yogi Estate-2, Ankleshwar GIDC, Ankleshwar, Gujarat 393002")
+  state         String @default("Gujarat")
+  phone         String @default("+91 92134 60867")
+  email         String @default("krushnampolymer@gmail.com")
+  contact       String @default("Mr. Kenil Savaliya, Founder & Director")
+  gstin         String @default("")
+  bankName      String @default("")
+  bankBranch    String @default("")
+  bankAccount   String @default("")
+  bankIFSC      String @default("")
+  invoicePrefix String @default("KP")
+  dueDays       Int    @default(30)
+  terms         String @default("Goods once sold will not be taken back. Interest @18% p.a. charged on overdue bills. Subject to Ankleshwar jurisdiction.")
+}
+
+model Product {
+  id        String   @id @default(cuid())
+  name      String
+  hsn       String   @default("3923")
+  unit      String   @default("Pcs")
+  rate      Float    @default(0)
+  gst       Float    @default(18)
+  note      String   @default("")
+  trackStock Boolean @default(false)
+  stock     Float    @default(0)
+  lowStock  Float    @default(0)
+  movements StockMovement[]
+  createdAt DateTime @default(now())
+}
+
+// Every change to a product's stock (stock in, invoice sale, invoice edit/delete, correction).
+model StockMovement {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  qty       Float    // + added to stock, - taken out of stock
+  balance   Float    // stock left after this movement
+  type      String   // IN | OUT | SET | SALE | SALE_REVERSAL
+  ref       String   @default("")
+  note      String   @default("")
+  date      String
+  createdAt DateTime @default(now())
+
+  @@index([productId, createdAt])
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  company   String   @default("")
+  gstin     String   @default("")
+  state     String   @default("Gujarat")
+  phone     String   @default("")
+  email     String   @default("")
+  address   String   @default("")
+  createdAt DateTime @default(now())
+}
+
+model Invoice {
+  id              String    @id @default(cuid())
+  number          String    @unique
+  date            String
+  dueDate         String    @default("")
+  customerId      String    @default("")
+  customerName    String
+  customerCompany String    @default("")
+  customerAddress String    @default("")
+  customerState   String    @default("Gujarat")
+  customerGSTIN   String    @default("")
+  customerPhone   String    @default("")
+  poNo            String    @default("")
+  vehicleNo       String    @default("")
+  transport       String    @default("")
+  notes           String    @default("")
+  items           Json
+  subtotal        Float     @default(0)
+  discount        Float     @default(0)
+  taxable         Float     @default(0)
+  taxTotal        Float     @default(0)
+  roundOff        Float     @default(0)
+  grandTotal      Float     @default(0)
+  taxMode         String    @default("cgst_sgst")
+  payments        Payment[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([date])
+}
+
+model Payment {
+  id        String   @id @default(cuid())
+  invoiceId String
+  invoice   Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  amount    Float
+  date      String
+  mode      String   @default("Cash")
+  ref       String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([invoiceId])
+}
