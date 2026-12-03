@@ -136,7 +136,7 @@ export default function InvoiceForm({ invoice, cloneId }) {
         </div>
       </div>
 
-      <div className="inv-layout">
+      <div className="inv-layout has-savebar">
         <div>
           <div className="panel">
             <div className="panel-head">Invoice details</div>
@@ -179,7 +179,7 @@ export default function InvoiceForm({ invoice, cloneId }) {
                 <tbody>
                   {draft.items.map((it, k) => (
                     <tr key={k}>
-                      <td>
+                      <td className="lt-product">
                         <select value={it.productId || ''} onChange={(e) => pickProduct(k, e.target.value)}>
                           <option value="">Custom item</option>
                           {refs.products.map((p) => <option key={p.id} value={p.id}>{p.name}{p.trackStock ? ` (stock: ${p.stock})` : ''}</option>)}
@@ -197,13 +197,13 @@ export default function InvoiceForm({ invoice, cloneId }) {
                         })()}
                         {!it.productId && <input placeholder="Item name" value={it.name} onChange={(e) => setLine(k, { name: e.target.value })} style={{ marginTop: 6 }} />}
                       </td>
-                      <td><input value={it.hsn} onChange={(e) => setLine(k, { hsn: e.target.value })} /></td>
-                      <td><input type="number" min="0" step="any" value={it.qty} onChange={(e) => setLine(k, { qty: e.target.value })} /></td>
-                      <td><input value={it.unit} onChange={(e) => setLine(k, { unit: e.target.value })} /></td>
-                      <td><input type="number" min="0" step="any" value={it.rate} onChange={(e) => setLine(k, { rate: e.target.value })} /></td>
-                      <td><input type="number" min="0" step="any" value={it.gst} onChange={(e) => setLine(k, { gst: e.target.value })} /></td>
-                      <td className="num">{money(r2((Number(it.qty) || 0) * (Number(it.rate) || 0)))}</td>
-                      <td><button className="rm-line" title="Remove line" onClick={() => setDraft((d) => ({ ...d, items: d.items.length > 1 ? d.items.filter((_, i) => i !== k) : [blankLine()] }))}>&times;</button></td>
+                      <td data-label="HSN"><input value={it.hsn} onChange={(e) => setLine(k, { hsn: e.target.value })} /></td>
+                      <td data-label="Qty"><input type="number" inputMode="decimal" min="0" step="any" value={it.qty} onChange={(e) => setLine(k, { qty: e.target.value })} /></td>
+                      <td data-label="Unit"><input value={it.unit} onChange={(e) => setLine(k, { unit: e.target.value })} /></td>
+                      <td data-label="Rate (₹)"><input type="number" inputMode="decimal" min="0" step="any" value={it.rate} onChange={(e) => setLine(k, { rate: e.target.value })} /></td>
+                      <td data-label="GST %"><input type="number" inputMode="decimal" min="0" step="any" value={it.gst} onChange={(e) => setLine(k, { gst: e.target.value })} /></td>
+                      <td className="num lt-amount" data-label="Amount">{money(r2((Number(it.qty) || 0) * (Number(it.rate) || 0)))}</td>
+                      <td className="lt-rm"><button className="rm-line" aria-label="Remove line" title="Remove line" onClick={() => setDraft((d) => ({ ...d, items: d.items.length > 1 ? d.items.filter((_, i) => i !== k) : [blankLine()] }))}>&times;</button></td>
                     </tr>
                   ))}
                 </tbody>
@@ -238,6 +238,11 @@ export default function InvoiceForm({ invoice, cloneId }) {
             </div>
           </div>
         </div>
+      </div>
+      <div className="mobile-savebar no-print">
+        <div><div className="hint">Total</div><b>{money(t.grandTotal)}</b></div>
+        <button className="btn secondary" onClick={cancel}>Cancel</button>
+        <button className="btn" onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
       </div>
     </>
   );

@@ -86,16 +86,16 @@ export default function InvoicesPage() {
           : loading && !data ? <div className="empty">Loading…</div>
           : !list.length ? <div className="empty">No bills match these filters.</div>
           : (
-            <div className="tablewrap"><table>
+            <div className="tablewrap"><table className="rt">
               <thead><tr><th>Invoice #</th><th>Date</th><th>Customer</th><th className="num">Amount</th><th className="num">Paid</th><th className="num">Balance</th><th>Status</th><th></th></tr></thead>
               <tbody>
                 {list.map((i) => (
                   <tr key={i.id}>
-                    <td><b>{i.number}</b></td><td>{fmtDate(i.date)}</td>
-                    <td>{i.customerName}{i.customerCompany && <div className="hint">{i.customerCompany}</div>}</td>
-                    <td className="num">{money(i.grandTotal)}</td><td className="num">{money(paidAmt(i))}</td><td className="num">{money(Math.max(balanceOf(i), 0))}</td>
-                    <td><StatusPill inv={i} /></td>
-                    <td><div className="row-actions">
+                    <td className="rt-title"><b>{i.number}</b></td><td data-label="Date">{fmtDate(i.date)}</td>
+                    <td data-label="Customer"><span>{i.customerName}{i.customerCompany && <div className="hint">{i.customerCompany}</div>}</span></td>
+                    <td className="num" data-label="Amount">{money(i.grandTotal)}</td><td className="num" data-label="Paid">{money(paidAmt(i))}</td><td className="num" data-label="Balance">{money(Math.max(balanceOf(i), 0))}</td>
+                    <td data-label="Status"><StatusPill inv={i} /></td>
+                    <td className="rt-actions"><div className="row-actions">
                       <Link className="link-btn" href={`/invoices/${i.id}`}>View</Link>
                       <Link className="link-btn" href={`/invoices/${i.id}/edit`}>Edit</Link>
                       <button className="link-btn red" onClick={() => del(i)}>Delete</button>
@@ -103,7 +103,7 @@ export default function InvoicesPage() {
                   </tr>
                 ))}
               </tbody>
-              <tfoot><tr><td colSpan={3}>{list.length} bill{list.length === 1 ? '' : 's'} shown</td><td className="num">{money(tot)}</td><td className="num">{money(paid)}</td><td className="num">{money(bal)}</td><td colSpan={2}></td></tr></tfoot>
+              <tfoot><tr><td colSpan={3} className="rt-title">{list.length} bill{list.length === 1 ? '' : 's'} shown</td><td className="num" data-label="Amount">{money(tot)}</td><td className="num" data-label="Paid">{money(paid)}</td><td className="num" data-label="Balance">{money(bal)}</td><td colSpan={2} className="rt-hide"></td></tr></tfoot>
             </table></div>
           )}
       </div>

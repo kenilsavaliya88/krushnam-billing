@@ -79,7 +79,7 @@ export default function InvoiceDoc({ inv, settings: s }) {
           {inv.notes && <div className="inv-bank"><b>Notes</b><br />{inv.notes}</div>}
           {s.terms && <div className="inv-bank"><b>Terms</b><br />{s.terms}</div>}
         </div>
-        <div style={{ minWidth: 250 }}>
+        <div className="inv-totals">
           <div className="totals-row"><span className="muted">Subtotal</span><span>{money(inv.subtotal)}</span></div>
           {inv.discount > 0 && <div className="totals-row"><span className="muted">Discount</span><span>-{money(inv.discount)}</span></div>}
           <div className="totals-row"><span className="muted">Taxable value</span><span>{money(inv.taxable)}</span></div>

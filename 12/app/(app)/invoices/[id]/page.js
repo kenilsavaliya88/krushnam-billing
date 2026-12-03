@@ -56,15 +56,15 @@ export default function InvoiceViewPage({ params }) {
       <div className="panel no-print">
         <div className="panel-head">Payments for this bill <button className="btn sm" onClick={() => setPayOpen(true)}>+ Record payment</button></div>
         {inv.payments.length ? (
-          <div className="tablewrap"><table>
+          <div className="tablewrap"><table className="rt">
             <thead><tr><th>Date</th><th>Mode</th><th>Reference</th><th className="num">Amount</th><th></th></tr></thead>
             <tbody>
               {inv.payments.map((p) => (
-                <tr key={p.id}><td>{fmtDate(p.date)}</td><td>{p.mode}</td><td>{p.ref}</td><td className="num">{money(p.amount)}</td>
-                  <td><button className="link-btn red" onClick={() => delPayment(p.id)}>Delete</button></td></tr>
+                <tr key={p.id}><td className="rt-title">{fmtDate(p.date)}</td><td data-label="Mode">{p.mode}</td><td data-label="Reference">{p.ref || '—'}</td><td className="num" data-label="Amount">{money(p.amount)}</td>
+                  <td className="rt-actions"><button className="link-btn red" onClick={() => delPayment(p.id)}>Delete</button></td></tr>
               ))}
             </tbody>
-            <tfoot><tr><td colSpan={3}>Balance due</td><td className="num">{money(Math.max(bal, 0))}</td><td></td></tr></tfoot>
+            <tfoot><tr><td colSpan={3} className="rt-title">Balance due</td><td className="num" data-label="Amount">{money(Math.max(bal, 0))}</td><td className="rt-hide"></td></tr></tfoot>
           </table></div>
         ) : <div className="empty">No payment recorded yet. Balance due: {money(inv.grandTotal)}</div>}
       </div>

@@ -52,14 +52,14 @@ export default function CustomersPage() {
           : loading && !data ? <div className="empty">Loading…</div>
           : !data.customers.length ? <div className="empty">No customers yet. They are saved automatically when you create an invoice, or add one here.</div>
           : (
-            <div className="tablewrap"><table>
+            <div className="tablewrap"><table className="rt">
               <thead><tr><th>Name</th><th>GSTIN</th><th>State</th><th>Phone</th><th className="num">Outstanding</th><th></th></tr></thead>
               <tbody>
                 {data.customers.map((c) => (
                   <tr key={c.id}>
-                    <td><b>{c.name}</b>{c.company && <div className="hint">{c.company}</div>}</td>
-                    <td>{c.gstin || '—'}</td><td>{c.state}</td><td>{c.phone || '—'}</td><td className="num">{money(owed(c))}</td>
-                    <td><div className="row-actions">
+                    <td className="rt-title"><b>{c.name}</b>{c.company && <div className="hint">{c.company}</div>}</td>
+                    <td data-label="GSTIN">{c.gstin || '—'}</td><td data-label="State">{c.state}</td><td data-label="Phone">{c.phone || '—'}</td><td className="num" data-label="Outstanding">{money(owed(c))}</td>
+                    <td className="rt-actions"><div className="row-actions">
                       <Link className="link-btn" href={'/invoices?q=' + encodeURIComponent(c.name)}>All bills</Link>
                       <button className="link-btn" onClick={() => setForm({ ...c })}>Edit</button>
                       <button className="link-btn red" onClick={() => del(c)}>Delete</button>

@@ -43,15 +43,15 @@ export default function Dashboard() {
       <div className="panel">
         <div className="panel-head">Recent invoices <Link className="link-btn" href="/invoices">View all →</Link></div>
         {recent.length ? (
-          <div className="tablewrap"><table>
+          <div className="tablewrap"><table className="rt">
             <thead><tr><th>Invoice #</th><th>Date</th><th>Customer</th><th className="num">Amount</th><th className="num">Balance</th><th>Status</th><th></th></tr></thead>
             <tbody>
               {recent.map((i) => (
                 <tr key={i.id}>
-                  <td><b>{i.number}</b></td><td>{fmtDate(i.date)}</td><td>{i.customerName}</td>
-                  <td className="num">{money(i.grandTotal)}</td><td className="num">{money(Math.max(balanceOf(i), 0))}</td>
-                  <td><StatusPill inv={i} /></td>
-                  <td><Link className="link-btn" href={`/invoices/${i.id}`}>View</Link></td>
+                  <td className="rt-title"><b>{i.number}</b></td><td data-label="Date">{fmtDate(i.date)}</td><td data-label="Customer">{i.customerName}</td>
+                  <td className="num" data-label="Amount">{money(i.grandTotal)}</td><td className="num" data-label="Balance">{money(Math.max(balanceOf(i), 0))}</td>
+                  <td data-label="Status"><StatusPill inv={i} /></td>
+                  <td className="rt-actions"><Link className="link-btn" href={`/invoices/${i.id}`}>View</Link></td>
                 </tr>
               ))}
             </tbody>

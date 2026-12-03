@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { api } from '@/lib/api-client';
 
@@ -17,6 +18,19 @@ const NAV = [
 export default function Sidebar() {
   const pathname = usePathname() || '/';
   const router = useRouter();
+  const [open, setOpen] = useState(false); // mobile drawer
+
+  // close the drawer after every page change
+  useEffect(() => { setOpen(false); }, [pathname]);
+  // Esc closes it; page behind does not scroll while it is open
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
+  }, [open]);
 
   async function logout() {
     await api('/api/auth/logout', { method: 'POST' }).catch(() => {});
@@ -24,24 +38,42 @@ export default function Sidebar() {
     router.refresh();
   }
 
+  const current = NAV.find((n) => n.match(pathname));
+
   return (
-    <aside className="sidebar no-print">
-      <div className="brand">
-        <div className="brand-mark">KP</div>
-        <div className="brand-name">Krushnam Polymer</div>
-        <div className="brand-sub">Billing &amp; Invoicing</div>
-      </div>
-      <nav className="nav">
-        {NAV.map((n) => (
-          <Link key={n.href} href={n.href} className={n.match(pathname) ? 'active' : ''}>
-            <span className="ic">{n.ic}</span>{n.label}
-          </Link>
-        ))}
-      </nav>
-      <div className="sidebar-foot">
-        <b>✓ Saved in cloud database</b><br />
-        <button onClick={logout}>Sign out</button>
-      </div>
-    </aside>
+    <>
+      {/* phone / small tablet top bar */}
+      <header className="mobilebar no-print">
+        <button className="menu-btn" aria-label="Open menu" aria-expanded={open} aria-controls="app-drawer" onClick={() => setOpen(true)}>
+          <span /><span /><span />
+        </button>
+        <div className="mb-title">
+          <span className="mb-mark">KP</span>
+          <span className="mb-text"><b>Krushnam Polymer</b><small>{current ? current.label : 'Billing'}</small></span>
+        </div>
+        <Link className="mb-new" href="/invoices/new">＋ New</Link>
+      </header>
+      {open && <div className="drawer-backdrop no-print" onClick={() => setOpen(false)} />}
+
+      <aside id="app-drawer" className={'sidebar no-print' + (open ? ' open' : '')}>
+        <button className="drawer-close" aria-label="Close menu" onClick={() => setOpen(false)}>&times;</button>
+        <div className="brand">
+          <div className="brand-mark">KP</div>
+          <div className="brand-name">Krushnam Polymer</div>
+          <div className="brand-sub">Billing &amp; Invoicing</div>
+        </div>
+        <nav className="nav">
+          {NAV.map((n) => (
+            <Link key={n.href} href={n.href} className={n.match(pathname) ? 'active' : ''} onClick={() => setOpen(false)}>
+              <span className="ic">{n.ic}</span>{n.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="sidebar-foot">
+          <b>✓ Saved in cloud database</b><br />
+          <button onClick={logout}>Sign out</button>
+        </div>
+      </aside>
+    </>
   );
 }

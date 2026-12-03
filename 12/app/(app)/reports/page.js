@@ -58,14 +58,14 @@ export default function ReportsPage() {
           <button className="btn secondary sm" onClick={() => inRange.length ? downloadText(`gst-register-${range.from}_to_${range.to}.csv`, invoicesCSV([...inRange].reverse()), 'text/csv') : alert('No invoices in this period.')}>Download invoice-wise GST register (CSV)</button>
         </div>
         {keys.length ? (
-          <div className="tablewrap"><table>
+          <div className="tablewrap"><table className="rt">
             <thead><tr><th>Month</th><th className="num">Invoices</th><th className="num">Taxable value</th><th className="num">CGST</th><th className="num">SGST</th><th className="num">IGST</th><th className="num">Total</th></tr></thead>
             <tbody>
               {keys.map((k) => { const m = months[k]; return (
-                <tr key={k}><td>{monthName(k)}</td><td className="num">{m.n}</td><td className="num">{money(m.tax)}</td><td className="num">{money(m.c)}</td><td className="num">{money(m.s)}</td><td className="num">{money(m.g)}</td><td className="num">{money(m.tot)}</td></tr>
+                <tr key={k}><td className="rt-title">{monthName(k)}</td><td className="num" data-label="Invoices">{m.n}</td><td className="num" data-label="Taxable value">{money(m.tax)}</td><td className="num" data-label="CGST">{money(m.c)}</td><td className="num" data-label="SGST">{money(m.s)}</td><td className="num" data-label="IGST">{money(m.g)}</td><td className="num" data-label="Total">{money(m.tot)}</td></tr>
               ); })}
             </tbody>
-            <tfoot><tr><td>Total</td><td className="num">{sum.n}</td><td className="num">{money(sum.tax)}</td><td className="num">{money(sum.c)}</td><td className="num">{money(sum.s)}</td><td className="num">{money(sum.g)}</td><td className="num">{money(sum.tot)}</td></tr></tfoot>
+            <tfoot><tr><td className="rt-title">Total</td><td className="num" data-label="Invoices">{sum.n}</td><td className="num" data-label="Taxable value">{money(sum.tax)}</td><td className="num" data-label="CGST">{money(sum.c)}</td><td className="num" data-label="SGST">{money(sum.s)}</td><td className="num" data-label="IGST">{money(sum.g)}</td><td className="num" data-label="Total">{money(sum.tot)}</td></tr></tfoot>
           </table></div>
         ) : <div className="empty">No invoices in this period.</div>}
       </div>
@@ -73,9 +73,9 @@ export default function ReportsPage() {
       <div className="panel">
         <div className="panel-head">Outstanding by customer (all time)</div>
         {outstanding.length ? (
-          <div className="tablewrap"><table>
+          <div className="tablewrap"><table className="rt">
             <thead><tr><th>Customer</th><th className="num">Unpaid bills</th><th className="num">Balance due</th></tr></thead>
-            <tbody>{outstanding.map((o) => <tr key={o.name}><td>{o.name}</td><td className="num">{o.n}</td><td className="num">{money(o.bal)}</td></tr>)}</tbody>
+            <tbody>{outstanding.map((o) => <tr key={o.name}><td className="rt-title">{o.name}</td><td className="num" data-label="Unpaid bills">{o.n}</td><td className="num" data-label="Balance due">{money(o.bal)}</td></tr>)}</tbody>
           </table></div>
         ) : <div className="empty">Nothing outstanding. 🎉</div>}
       </div>

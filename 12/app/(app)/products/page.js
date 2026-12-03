@@ -57,11 +57,11 @@ export default function ProductsPage() {
     if (!p.trackStock) return <span className="hint">Not tracked</span>;
     const out = p.stock <= 0, low = !out && p.lowStock > 0 && p.stock <= p.lowStock;
     return (
-      <>
+      <span>
         <b style={{ color: out ? 'var(--danger)' : low ? '#8A5417' : undefined }}>{nf(p.stock)}</b> <span className="hint">{p.unit}</span>
         {out && <span className="pill unpaid" style={{ marginLeft: 6 }}>Out of stock</span>}
         {low && <span className="pill partial" style={{ marginLeft: 6 }}>Low</span>}
-      </>
+      </span>
     );
   };
 
@@ -76,15 +76,15 @@ export default function ProductsPage() {
           : loading && !data ? <div className="empty">Loading…</div>
           : !data.length ? <div className="empty">No products yet.</div>
           : (
-            <div className="tablewrap"><table>
+            <div className="tablewrap"><table className="rt">
               <thead><tr><th>Product</th><th>HSN</th><th className="num">Default rate</th><th className="num">GST %</th><th className="num">In stock</th><th></th></tr></thead>
               <tbody>
                 {data.map((p) => (
                   <tr key={p.id}>
-                    <td><b>{p.name}</b>{p.note && <div className="hint">{p.note}</div>}</td><td>{p.hsn}</td>
-                    <td className="num">{money(p.rate)}</td><td className="num">{p.gst}%</td>
-                    <td className="num">{stockCell(p)}</td>
-                    <td><div className="row-actions">
+                    <td className="rt-title"><b>{p.name}</b>{p.note && <div className="hint">{p.note}</div>}</td><td data-label="HSN">{p.hsn}</td>
+                    <td className="num" data-label="Default rate">{money(p.rate)}</td><td className="num" data-label="GST %">{p.gst}%</td>
+                    <td className="num" data-label="In stock">{stockCell(p)}</td>
+                    <td className="rt-actions"><div className="row-actions">
                       <button className="link-btn" onClick={() => setStockForm({ p, mode: 'add', qty: '', note: '', date: localISO() })}>+ Stock</button>
                       <button className="link-btn" onClick={() => openHistory(p)}>History</button>
                       <button className="link-btn" onClick={() => setForm({ ...p, rate: String(p.rate), gst: String(p.gst), lowStock: String(p.lowStock || 0) })}>Edit</button>
@@ -129,19 +129,19 @@ export default function ProductsPage() {
 
       {history && (
         <div className="modal-backdrop" onClick={() => setHistory(null)}>
-          <div className="modal" style={{ maxWidth: 680 }} onClick={(e) => e.stopPropagation()}>
+          <div className="modal wide" style={{ maxWidth: 680 }} onClick={(e) => e.stopPropagation()}>
             <div className="modal-head"><span>Stock history — {history.p.name}</span><button onClick={() => setHistory(null)} aria-label="Close">&times;</button></div>
             <div className="tablewrap" style={{ maxHeight: '60vh', overflow: 'auto' }}>
               {!history.rows ? <div className="empty">Loading…</div> : !history.rows.length ? <div className="empty">No stock movements yet.</div> : (
-                <table>
+                <table className="rt">
                   <thead><tr><th>Date</th><th>What happened</th><th className="num">Qty</th><th className="num">Balance</th></tr></thead>
                   <tbody>
                     {history.rows.map((m) => (
                       <tr key={m.id}>
-                        <td>{m.date}</td>
-                        <td>{TYPE_LABEL[m.type] || m.type}{m.ref && <> · <b>{m.ref}</b></>}{m.note && <div className="hint">{m.note}</div>}</td>
-                        <td className="num" style={{ color: m.qty < 0 ? 'var(--danger)' : 'var(--primary-dark)', fontWeight: 700 }}>{m.qty > 0 ? '+' : ''}{nf(m.qty)}</td>
-                        <td className="num">{nf(m.balance)}</td>
+                        <td className="rt-title">{m.date}</td>
+                        <td data-label="What happened">{TYPE_LABEL[m.type] || m.type}{m.ref && <> · <b>{m.ref}</b></>}{m.note && <div className="hint">{m.note}</div>}</td>
+                        <td className="num" data-label="Qty" style={{ color: m.qty < 0 ? 'var(--danger)' : 'var(--primary-dark)', fontWeight: 700 }}>{m.qty > 0 ? '+' : ''}{nf(m.qty)}</td>
+                        <td className="num" data-label="Balance">{nf(m.balance)}</td>
                       </tr>
                     ))}
                   </tbody>
