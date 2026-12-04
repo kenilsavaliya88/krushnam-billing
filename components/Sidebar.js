@@ -57,11 +57,13 @@ export default function Sidebar() {
 
       <aside id="app-drawer" className={'sidebar no-print' + (open ? ' open' : '')}>
         <button className="drawer-close" aria-label="Close menu" onClick={() => setOpen(false)}>&times;</button>
-        <div className="brand">
-          <div className="brand-mark">KP</div>
-          <div className="brand-name">Krushnam Polymer</div>
-          <div className="brand-sub">Billing &amp; Invoicing</div>
+         <div className="brand">
+        <div className="brand-row">
+          <img src="/logo.png" alt="Krushnam Polymer" className="brand-logo" />
+          <div className="brand-name">Krushnam<br />Polymer</div>
         </div>
+        <div className="brand-sub">Billing &amp; Invoicing</div>
+      </div>
         <nav className="nav">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className={n.match(pathname) ? 'active' : ''} onClick={() => setOpen(false)}>

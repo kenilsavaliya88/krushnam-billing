@@ -16,11 +16,13 @@ export default function InvoiceDoc({ inv, settings: s }) {
   return (
     <div className="inv-doc">
       <div className="inv-top">
-        <div>
-          <div className="inv-co-mark">KP</div>
-          <h1>{s.companyName}</h1>
-          <div className="muted" style={{ maxWidth: 330, lineHeight: 1.5 }}>{s.address}</div>
-          <div className="muted" style={{ marginTop: 4 }}>{s.gstin ? 'GSTIN: ' + s.gstin + ' · ' : ''}{s.phone}{s.email ? ' · ' + s.email : ''}</div>
+          <div className="inv-brand">
+          <img src="/logo.png" alt="Krushnam Polymer" className="inv-logo" />
+          <div className="inv-co-text">
+            <h1>{s.companyName}</h1>
+            <div className="muted" style={{ maxWidth: 330, lineHeight: 1.5 }}>{s.address}</div>
+            <div className="muted" style={{ marginTop: 4 }}>{s.gstin ? 'GSTIN: ' + s.gstin + ' · ' : ''}{s.phone}{s.email ? ' · ' + s.email : ''}</div>
+          </div>
         </div>
         <div className="inv-meta">
           <div className="big">TAX INVOICE</div>

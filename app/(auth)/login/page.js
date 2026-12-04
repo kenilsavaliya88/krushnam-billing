@@ -27,9 +27,11 @@ export default function LoginPage() {
   return (
     <div className="login-wrap">
       <form className="login-card" onSubmit={submit}>
-        <div className="brand-mark" style={{ background: 'var(--accent)', color: 'var(--primary-dark)', width: 42, height: 42, borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>KP</div>
-        <h1>Krushnam Polymer</h1>
-        <div className="hint">Billing &amp; invoicing — please sign in</div>
+          <div className="login-brand">
+          <img src="/logo.png" alt="Krushnam Polymer" className="login-logo" />
+          <h1>Krushnam<br />Polymer</h1>
+        </div>
+        <div className="hint login-hint">Billing &amp; invoicing — please sign in</div>
         <div className="field"><label>Username</label><input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" autoFocus /></div>
         <div className="field"><label>Password</label><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" /></div>
         {error && <div className="err">{error}</div>}
