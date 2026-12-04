@@ -48,7 +48,12 @@ export default function Sidebar() {
           <span /><span /><span />
         </button>
         <div className="mb-title">
-          <span className="mb-mark">KP</span>
+          <img
+  src="/logo.png"
+  alt="Krushnam Polymer"
+  className="mb-logo"
+  style={{ height: 39, width: 32, background: 'white', borderRadius: 4, objectFit: 'contain', padding: 2, boxSizing: 'border-box', flexShrink: 0 }}
+/>
           <span className="mb-text"><b>Krushnam Polymer</b><small>{current ? current.label : 'Billing'}</small></span>
         </div>
         <Link className="mb-new" href="/invoices/new">＋ New</Link>
@@ -57,13 +62,13 @@ export default function Sidebar() {
 
       <aside id="app-drawer" className={'sidebar no-print' + (open ? ' open' : '')}>
         <button className="drawer-close" aria-label="Close menu" onClick={() => setOpen(false)}>&times;</button>
-         <div className="brand">
-        <div className="brand-row">
-          <img src="/logo.png" alt="Krushnam Polymer" className="brand-logo" />
-          <div className="brand-name">Krushnam<br />Polymer</div>
-        </div>
-        <div className="brand-sub">Billing &amp; Invoicing</div>
-      </div>
+        <div className="brand">
+  <div className="brand-row">
+    <img src="/logo.png" alt="Krushnam Polymer" className="brand-logo" />
+    <div className="brand-name">Krushnam<br />Polymer</div>
+  </div>
+  <div className="brand-sub">Billing &amp; Invoicing</div>
+</div>
         <nav className="nav">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className={n.match(pathname) ? 'active' : ''} onClick={() => setOpen(false)}>
