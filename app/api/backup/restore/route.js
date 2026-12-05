@@ -61,7 +61,7 @@ export const POST = handle(async (req) => {
       dueDate: date(i.dueDate),
       customerId: str(i.customerId),
       customerName: str(i.customerName) || 'Customer',
-      customerCompany: str(i.customerCompany), customerAddress: str(i.customerAddress),
+      customerCompany: str(i.customerCompany), customerAddress: str(i.customerAddress), shipAddress: str(i.shipAddress),
       customerState: str(i.customerState) || 'Gujarat', customerGSTIN: str(i.customerGSTIN),
       customerPhone: str(i.customerPhone), poNo: str(i.poNo), vehicleNo: str(i.vehicleNo),
       transport: str(i.transport), notes: str(i.notes),

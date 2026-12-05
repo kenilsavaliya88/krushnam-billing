@@ -27,7 +27,7 @@ export default function InvoiceForm({ invoice, cloneId }) {
       setRefs({ settings, products, customers });
 
       if (invoice) {
-        setDraft({ ...invoice, items: invoice.items.map((x) => ({ ...x })), saveCustomer: false });
+       setDraft({ ...invoice, items: invoice.items.map((x) => ({ ...x })), saveCustomer: false, sameShip: !invoice.shipAddress });
         return;
       }
       const date = localISO();
@@ -36,16 +36,14 @@ export default function InvoiceForm({ invoice, cloneId }) {
       setAutoNumber(number);
       const base = {
         number, date, dueDate: settings.dueDays ? addDays(date, settings.dueDays) : '',
-        customerId: '', customerName: '', customerCompany: '', customerAddress: '', customerState: settings.state,
-        customerGSTIN: '', customerPhone: '', poNo: '', vehicleNo: '', transport: '',
+customerId: '', customerName: '', customerCompany: '', customerAddress: '', shipAddress: '', sameShip: true, customerState: settings.state,        customerGSTIN: '', customerPhone: '', poNo: '', vehicleNo: '', transport: '',
         items: [blankLine()], discount: '0', notes: '', saveCustomer: true,
       };
       if (cloneId) {
         const src = await api('/api/invoices/' + cloneId);
         Object.assign(base, {
           customerId: src.customerId, customerName: src.customerName, customerCompany: src.customerCompany,
-          customerAddress: src.customerAddress, customerState: src.customerState, customerGSTIN: src.customerGSTIN,
-          customerPhone: src.customerPhone, poNo: '', vehicleNo: src.vehicleNo, transport: src.transport,
+customerAddress: src.customerAddress, shipAddress: src.shipAddress || '', sameShip: !src.shipAddress, customerState: src.customerState,          customerPhone: src.customerPhone, poNo: '', vehicleNo: src.vehicleNo, transport: src.transport,
           items: src.items.map((x) => ({ ...x })), discount: String(src.discount || 0), notes: src.notes,
           saveCustomer: false,
         });
@@ -109,8 +107,7 @@ export default function InvoiceForm({ invoice, cloneId }) {
 
     setSaving(true);
     try {
-      const body = { ...draft, items: lines, customerGSTIN: g };
-      const saved = invoice
+const body = { ...draft, items: lines, customerGSTIN: g, shipAddress: draft.sameShip ? '' : draft.shipAddress };      const saved = invoice
         ? await api('/api/invoices/' + invoice.id, { method: 'PUT', body })
         : await api('/api/invoices', { method: 'POST', body });
       toast('Invoice saved');
@@ -165,6 +162,8 @@ export default function InvoiceForm({ invoice, cloneId }) {
               <div className="field"><label>GSTIN</label><input value={draft.customerGSTIN} placeholder="24AAAAA0000A1Z5" onChange={(e) => set('customerGSTIN', e.target.value.toUpperCase())} /></div>
               <div className="field"><label>Phone</label><input value={draft.customerPhone} onChange={(e) => set('customerPhone', e.target.value)} /></div>
               <div className="field full"><label>Billing address</label><textarea value={draft.customerAddress} onChange={(e) => set('customerAddress', e.target.value)} /></div>
+              <label className="check full"><input type="checkbox" checked={!!draft.sameShip} onChange={(e) => set('sameShip', e.target.checked)} /> Place of supply address is the same as the billing address</label>
+{!draft.sameShip && <div className="field full"><label>Place of supply address</label><textarea value={draft.shipAddress || ''} placeholder="Delivery / supply address" onChange={(e) => set('shipAddress', e.target.value)} /></div>}
               {!draft.customerId && !invoice && (
                 <label className="check full"><input type="checkbox" checked={!!draft.saveCustomer} onChange={(e) => set('saveCustomer', e.target.checked)} /> Save this customer for next time</label>
               )}

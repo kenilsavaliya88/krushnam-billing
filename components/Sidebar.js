@@ -2,17 +2,21 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
+import {
+  LayoutDashboard, FilePlus2, FileText, Users, Package,
+  BarChart3, Database, Settings, LogOut, Plus, Check,
+} from 'lucide-react';
 import { api } from '@/lib/api-client';
 
 const NAV = [
-  { href: '/', label: 'Dashboard', ic: '▦', match: (p) => p === '/' },
-  { href: '/invoices/new', label: 'New Invoice', ic: '＋', match: (p) => p === '/invoices/new' },
-  { href: '/invoices', label: 'Invoices & Old Bills', ic: '☰', match: (p) => p.startsWith('/invoices') && p !== '/invoices/new' },
-  { href: '/customers', label: 'Customers', ic: '☺', match: (p) => p.startsWith('/customers') },
-  { href: '/products', label: 'Products & Stock', ic: '▣', match: (p) => p.startsWith('/products') },
-  { href: '/reports', label: 'Reports & GST', ic: '▤', match: (p) => p.startsWith('/reports') },
-  { href: '/backup', label: 'Data & Backup', ic: '⛁', match: (p) => p.startsWith('/backup') },
-  { href: '/settings', label: 'Settings', ic: '⚙', match: (p) => p.startsWith('/settings') },
+  { href: '/', label: 'Dashboard', Icon: LayoutDashboard, match: (p) => p === '/' },
+  { href: '/invoices/new', label: 'New Invoice', Icon: FilePlus2, match: (p) => p === '/invoices/new' },
+  { href: '/invoices', label: 'Invoices & Old Bills', Icon: FileText, match: (p) => p.startsWith('/invoices') && p !== '/invoices/new' },
+  { href: '/customers', label: 'Customers', Icon: Users, match: (p) => p.startsWith('/customers') },
+  { href: '/products', label: 'Products & Stock', Icon: Package, match: (p) => p.startsWith('/products') },
+  { href: '/reports', label: 'Reports & GST', Icon: BarChart3, match: (p) => p.startsWith('/reports') },
+  { href: '/backup', label: 'Data & Backup', Icon: Database, match: (p) => p.startsWith('/backup') },
+  { href: '/settings', label: 'Settings', Icon: Settings, match: (p) => p.startsWith('/settings') },
 ];
 
 export default function Sidebar() {
@@ -49,36 +53,36 @@ export default function Sidebar() {
         </button>
         <div className="mb-title">
           <img
-  src="/logo.png"
-  alt="Krushnam Polymer"
-  className="mb-logo"
-  style={{ height: 39, width: 32, background: 'white', borderRadius: 4, objectFit: 'contain', padding: 2, boxSizing: 'border-box', flexShrink: 0 }}
-/>
+            src="/logo.png"
+            alt="Krushnam Polymer"
+            className="mb-logo"
+            style={{ height: 39, width: 32, background: 'white', borderRadius: 4, objectFit: 'contain', padding: 2, boxSizing: 'border-box', flexShrink: 0 }}
+          />
           <span className="mb-text"><b>Krushnam Polymer</b><small>{current ? current.label : 'Billing'}</small></span>
         </div>
-        <Link className="mb-new" href="/invoices/new">＋ New</Link>
+        <Link className="mb-new" href="/invoices/new"><Plus size={16} strokeWidth={2.5} /> New</Link>
       </header>
       {open && <div className="drawer-backdrop no-print" onClick={() => setOpen(false)} />}
 
       <aside id="app-drawer" className={'sidebar no-print' + (open ? ' open' : '')}>
         <button className="drawer-close" aria-label="Close menu" onClick={() => setOpen(false)}>&times;</button>
         <div className="brand">
-  <div className="brand-row">
-    <img src="/logo.png" alt="Krushnam Polymer" className="brand-logo" />
-    <div className="brand-name">Krushnam<br />Polymer</div>
-  </div>
-  <div className="brand-sub">Billing &amp; Invoicing</div>
-</div>
+          <div className="brand-row">
+            <img src="/logo.png" alt="Krushnam Polymer" className="brand-logo" />
+            <div className="brand-name">Krushnam<br />Polymer</div>
+          </div>
+          <div className="brand-sub">Billing &amp; Invoicing</div>
+        </div>
         <nav className="nav">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className={n.match(pathname) ? 'active' : ''} onClick={() => setOpen(false)}>
-              <span className="ic">{n.ic}</span>{n.label}
+          {NAV.map(({ href, label, Icon, match }) => (
+            <Link key={href} href={href} className={match(pathname) ? 'active' : ''} onClick={() => setOpen(false)}>
+              <span className="ic"><Icon size={18} strokeWidth={2} /></span>{label}
             </Link>
           ))}
         </nav>
         <div className="sidebar-foot">
-          <b>✓ Saved in cloud database</b><br />
-          <button onClick={logout}>Sign out</button>
+          <b style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Check size={14} strokeWidth={3} /> Saved in cloud database</b><br />
+          <button onClick={logout} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><LogOut size={14} /> Sign out</button>
         </div>
       </aside>
     </>

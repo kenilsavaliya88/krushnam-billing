@@ -1,5 +1,8 @@
+'use client';
+import { useEffect } from 'react';  
 import { balanceOf, paidAmt, cgstOf, sgstOf, numToWords, r2 } from '@/lib/calc';
 import { money, fmtDate } from '@/lib/format';
+
 
 function Lines({ text }) {
   return String(text || '').split('\n').map((l, i, a) => <span key={i}>{l}{i < a.length - 1 && <br />}</span>);
@@ -13,8 +16,21 @@ export default function InvoiceDoc({ inv, settings: s }) {
         <div className="totals-row"><span className="muted">CGST</span><span>{money(cgstOf(inv))}</span></div>
         <div className="totals-row"><span className="muted">SGST</span><span>{money(sgstOf(inv))}</span></div>
       </>;
+useEffect(() => {
+  const set = () => {
+    const d = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+    document.documentElement.style.setProperty('--printed', JSON.stringify(d));
+  };
+  set();
+  window.addEventListener('beforeprint', set);
+  return () => window.removeEventListener('beforeprint', set);
+}, []);
   return (
-    <div className="inv-doc">
+    <div className="inv-doc"><style dangerouslySetInnerHTML={{ __html: `
+@page{size:A4;margin:0 0 8mm 0;
+  @bottom-left{content:var(--printed);font-size:10px;color:#666;padding-left:12mm;}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font-size:10px;color:#666;padding-right:12mm;}
+}` }} />
       <div className="inv-top">
           <div className="inv-brand">
           <img src="/logo.png" alt="Krushnam Polymer" className="inv-logo" />
@@ -46,7 +62,8 @@ export default function InvoiceDoc({ inv, settings: s }) {
           {inv.customerPhone && <p>Phone: {inv.customerPhone}</p>}
         </div>
         <div className="block">
-          <h4>Place of supply</h4><p>{inv.customerState}</p>
+          <h4>Place of supply</h4>
+<p><Lines text={inv.shipAddress || inv.customerAddress} /></p>
           <h4 style={{ marginTop: 14 }}>Tax type</h4><p>{inv.taxMode === 'igst' ? 'IGST (inter-state)' : 'CGST + SGST (same state)'}</p>
         </div>
       </div>

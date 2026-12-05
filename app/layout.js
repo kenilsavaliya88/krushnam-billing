@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#0A4F44' };
 
 export const metadata = {
-  title: 'Krushnam Polymer — Billing',
+  title: '',
   description: 'Billing and invoicing for Krushnam Polymer',
   robots: { index: false, follow: false },
 };

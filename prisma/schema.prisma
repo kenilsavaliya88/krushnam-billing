@@ -78,6 +78,7 @@ model Invoice {
   customerName    String
   customerCompany String    @default("")
   customerAddress String    @default("")
+  shipAddress     String    @default("")
   customerState   String    @default("Gujarat")
   customerGSTIN   String    @default("")
   customerPhone   String    @default("")
